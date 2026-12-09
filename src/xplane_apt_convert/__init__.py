@@ -1,3 +1,3 @@
 from .parser import ParsedAirport
-
-__version__ = "0.5.7"
+from .enums.lines import LineType, LineLightingType
+__version__ = "0.6.0"
