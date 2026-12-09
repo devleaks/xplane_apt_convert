@@ -86,6 +86,8 @@ def get_paths(row_iterator, bezier_resolution, mode="line"):
             # Is 111 47.464 -122.311 102 a line type of 102 or a light type of 102?
             # The answer comes from the value ranges: line types max out at 92,
             # light types start at 101. If the single value is >= 100, it is a light type.
+            painted_line_type = None
+            lighting_line_type = None
             if len(tokens) > 4:
                 painted_line_type = int(tokens[3])
                 lighting_line_type = int(tokens[4])
@@ -93,10 +95,8 @@ def get_paths(row_iterator, bezier_resolution, mode="line"):
                 a = int(tokens[3])
                 if a >= 100:
                     lighting_line_type = int(tokens[3])
-                    painted_line_type = None
                 else:
                     painted_line_type = int(tokens[3])
-                    lighting_line_type = None
 
             if mode == "line" and (
                 (
