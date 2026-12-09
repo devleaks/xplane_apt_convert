@@ -159,8 +159,26 @@ def get_paths(row_iterator, bezier_resolution, mode="line"):
             # else:
             in_bezier = True
 
-            painted_line_type = int(tokens[5]) if len(tokens) > 5 else None
-            lighting_line_type = int(tokens[6]) if len(tokens) > 6 else None
+            # painted_line_type = int(tokens[5]) if len(tokens) > 5 else None
+            # lighting_line_type = int(tokens[6]) if len(tokens) > 6 else None
+            # https://tarzalt.dev/blog/xplane-linear-features-line-types/
+            # There is a gotcha with single trailing values.
+            # Some apt.dat entries only provide one number after the coordinates.
+            # Is 111 47.464 -122.311 102 a line type of 102 or a light type of 102?
+            # The answer comes from the value ranges: line types max out at 92,
+            # light types start at 101. If the single value is >= 100, it is a light type.
+            painted_line_type = None
+            lighting_line_type = None
+            if len(tokens) > 6:
+                painted_line_type = int(tokens[5])
+                lighting_line_type = int(tokens[6])
+            elif len(tokens) > 5:
+                a = int(tokens[5])
+                if a >= 100:
+                    lighting_line_type = int(tokens[5])
+                else:
+                    painted_line_type = int(tokens[5])
+
 
             if mode == "line" and (
                 (
